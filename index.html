@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ESCOFRAM – Volaille & Œufs Frais · Côte d'Ivoire</title>
+  <meta name="description" content="ESCOFRAM, votre spécialiste en volaille et œufs frais à Abidjan, Côte d'Ivoire. Poulets vivants, poulets de chair, plateaux d'œufs. Commandez maintenant."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+  /* =============================================
+     VARIABLES & RESET
+  ============================================= */
+  :root {
+    --gold:        #C8900A;
+    --gold-light:  #F2C94C;
+    --gold-pale:   #FFF8E7;
+    --green:       #1E6B3C;
+    --green-mid:   #2E8B57;
+    --green-light: #EAF5EE;
+    --brown:       #5C2D0A;
+    --brown-mid:   #8B4A1A;
+    --cream:       #FFFBF3;
+    --sand:        #F5ECD7;
+    --dark:        #1A0C00;
+    --grey:        #6B6055;
+    --white:       #FFFFFF;
+
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body:    'Plus Jakarta Sans', sans-serif;
+
+    --shadow-sm: 0 2px 12px rgba(92,45,10,.08);
+    --shadow-md: 0 8px 32px rgba(92,45,10,.12);
+    --shadow-lg: 0 20px 60px rgba(92,45,10,.18);
+
+    --radius-sm: 10px;
+    --radius-md: 18px;
+    --radius-lg: 28px;
+    --radius-xl: 40px;
+
+    --transition: .3s cubic-bezier(.4,0,.2,1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+  img { max-width: 100%; display: block; }
+  a { text-decoration: none; color: inherit; }
+  button { cursor: pointer; font-family: var(--font-body); }
+
+  /* =============================================
+     SCROLLBAR
+  ============================================= */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--sand); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* =============================================
+     UTILITY
+  ============================================= */
+  .container { max-width: 1160px; margin: 0 auto; padding: 0 5%; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--gold-pale); color: var(--brown-mid);
+    font-size: .75rem; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; padding: 5px 14px;
+    border-radius: 20px; border: 1px solid rgba(200,144,10,.25);
+  }
+  .section-head { text-align: center; margin-bottom: 60px; }
+  .section-head .tag { margin-bottom: 16px; }
+  .section-head h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    font-weight: 900;
+    color: var(--brown);
+    line-height: 1.12;
+    margin-bottom: 16px;
+  }
+  .section-head h2 em {
+    font-style: italic;
+    color: var(--green-mid);
+  }
+  .section-head p {
+    color: var(--grey);
+    max-width: 520px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+  }
+  .rule {
+    width: 56px; height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 2px; margin: 20px auto 0;
+  }
+
+  /* =============================================
+     REVEAL ANIMATIONS
+  ============================================= */
+  .reveal {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity .65s ease, transform .65s ease;
+  }
+  .reveal.delay-1 { transition-delay: .1s; }
+  .reveal.delay-2 { transition-delay: .2s; }
+  .reveal.delay-3 { transition-delay: .3s; }
+  .reveal.delay-4 { transition-delay: .4s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* =============================================
+     NAVBAR
+  ============================================= */
+  #nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    height: 72px;
+    display: flex; align-items: center;
+    padding: 0 5%;
+    transition: background var(--transition), box-shadow var(--transition);
+  }
+  #nav.scrolled {
+    background: rgba(255,251,243,.97);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 24px rgba(92,45,10,.1);
+    border-bottom: 1px solid rgba(200,144,10,.18);
+  }
+  .nav-inner {
+    width: 100%; max-width: 1160px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-display);
+    font-size: 1.45rem; font-weight: 900;
+    color: var(--brown);
+    letter-spacing: .5px;
+  }
+  .nav-logo img {
+    width: 46px; height: 46px;
+    object-fit: contain;
+    border-radius: 50%;
+    border: 2px solid var(--gold-light);
+    background: white;
+    box-shadow: 0 2px 10px rgba(200,144,10,.2);
+  }
+  .nav-links {
+    display: flex; align-items: center;
+    list-style: none; gap: 6px;
+  }
+  .nav-links a {
+    padding: 7px 14px; border-radius: 8px;
+    font-size: .9rem; font-weight: 600;
+    color: var(--brown);
+    transition: background var(--transition), color var(--transition);
+  }
+  .nav-links a:hover { background: var(--sand); color: var(--green); }
+  .nav-links .nav-order a {
+    background: var(--green);
+    color: white;
+    padding: 9px 20px; border-radius: 24px;
+    box-shadow: 0 3px 14px rgba(30,107,60,.35);
+    transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  }
+  .nav-links .nav-order a:hover {
+    background: var(--brown); transform: translateY(-2px);
+    box-shadow: 0 6px 22px rgba(30,107,60,.4);
+  }
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; padding: 6px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2.5px;
+    background: var(--brown); border-radius: 2px;
+    transition: var(--transition);
+  }
+  .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+  /* =============================================
+     HERO
+  ============================================= */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 5% 60px;
+    gap: 60px;
+    max-width: 1300px; margin: 0 auto;
+    position: relative;
+  }
+  .hero-bg {
+    position: fixed; inset: 0; z-index: -2;
+    background:
+      radial-gradient(ellipse 70% 80% at 80% 20%, rgba(46,139,87,.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 10% 80%, rgba(200,144,10,.1) 0%, transparent 60%),
+      var(--cream);
+  }
+  /* Decorative grain texture */
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: .4;
+  }
+
+  .hero-text { position: relative; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--green-light);
+    border: 1px solid rgba(30,107,60,.2);
+    color: var(--green); font-size: .8rem; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 20px;
+    margin-bottom: 24px;
+    animation: fadeSlideDown .7s ease both;
+  }
+  .hero-eyebrow span { width: 6px; height: 6px; border-radius: 50%; background: var(--green-mid); }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 6vw, 5.2rem);
+    font-weight: 900; line-height: 1.0;
+    color: var(--brown);
+    margin-bottom: 24px;
+    animation: fadeSlideUp .8s .15s ease both;
+  }
+  .hero-title .accent {
+    display: block; font-style: italic;
+    color: var(--green-mid);
+  }
+  .hero-title .gold { color: var(--gold); }
+  .hero-desc {
+    font-size: 1.1rem; color: var(--grey);
+    max-width: 440px; line-height: 1.75;
+    margin-bottom: 40px;
+    animation: fadeSlideUp .8s .3s ease both;
+  }
+  .hero-actions {
+    display: flex; flex-wrap: wrap; gap: 14px;
+    animation: fadeSlideUp .8s .45s ease both;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; border-radius: 30px;
+    font-size: .95rem; font-weight: 700; border: none;
+    transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+  }
+  .btn:hover { transform: translateY(-3px); }
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--dark);
+    box-shadow: 0 4px 22px rgba(200,144,10,.4);
+  }
+  .btn-gold:hover { box-shadow: 0 8px 32px rgba(200,144,10,.55); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--brown);
+    border: 2px solid rgba(92,45,10,.25);
+  }
+  .btn-ghost:hover { background: var(--sand); border-color: var(--brown-mid); }
+
+  .hero-stats {
+    display: flex; gap: 32px; margin-top: 50px;
+    animation: fadeSlideUp .8s .6s ease both;
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2rem; font-weight: 900;
+    color: var(--brown); line-height: 1;
+  }
+  .stat-num span { color: var(--gold); }
+  .stat-label { font-size: .8rem; color: var(--grey); font-weight: 600; margin-top: 3px; }
+
+  /* Hero image side */
+  .hero-visual {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    animation: fadeSlideUp .9s .2s ease both;
+  }
+  .hero-logo-wrap {
+    position: relative; width: 420px; height: 420px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-logo-wrap::before {
+    content: '';
+    position: absolute; inset: -20px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, rgba(200,144,10,.15), rgba(46,139,87,.1), rgba(200,144,10,.15));
+    animation: spin 18s linear infinite;
+  }
+  .hero-logo-wrap::after {
+    content: '';
+    position: absolute; inset: 20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,248,231,.9) 50%, transparent 100%);
+  }
+  .hero-logo-main {
+    position: relative; z-index: 2;
+    width: 320px; height: 320px;
+    object-fit: contain;
+    filter: drop-shadow(0 16px 48px rgba(92,45,10,.2));
+    transition: transform .4s ease;
+  }
+  .hero-logo-main:hover { transform: scale(1.04) rotate(-1deg); }
+
+  /* Floating badges */
+  .float-badge {
+    position: absolute; z-index: 3;
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    box-shadow: var(--shadow-md);
+    display: flex; align-items: center; gap: 10px;
+    font-size: .85rem; font-weight: 700; color: var(--brown);
+    animation: floatBadge 4s ease-in-out infinite;
+    border: 1px solid rgba(200,144,10,.15);
+  }
+  .float-badge .badge-icon { font-size: 1.4rem; }
+  .float-badge small { display: block; color: var(--grey); font-weight: 400; font-size: .75rem; }
+  .fb-1 { top: 20px; left: -20px; animation-delay: 0s; }
+  .fb-2 { bottom: 60px; right: -10px; animation-delay: 1.5s; }
+  .fb-3 { bottom: -10px; left: 30px; animation-delay: .8s; }
+
+  @keyframes floatBadge {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* =============================================
+     BANDEAU / TICKER
+  ============================================= */
+  .ticker-wrap {
+    background: var(--green);
+    padding: 14px 0; overflow: hidden;
+    border-top: 3px solid var(--gold-light);
+    border-bottom: 3px solid var(--gold-light);
+  }
+  .ticker-track {
+    display: flex; gap: 60px;
+    animation: ticker 22s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-item {
+    display: flex; align-items: center; gap: 10px;
+    color: white; font-size: .88rem; font-weight: 600;
+  }
+  .ticker-item span { color: var(--gold-light); font-size: 1rem; }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* =============================================
+     ABOUT
+  ============================================= */
+  #about { padding: 110px 0; background: white; }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .about-img-block { position: relative; }
+  .about-img-frame {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: linear-gradient(145deg, var(--green-light), var(--gold-pale));
+    height: 460px;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid rgba(200,144,10,.2);
+    box-shadow: var(--shadow-lg);
+    position: relative;
+  }
+  .about-logo-display {
+    width: 260px; object-fit: contain;
+    filter: drop-shadow(0 12px 32px rgba(92,45,10,.15));
+    transition: transform .4s;
+  }
+  .about-logo-display:hover { transform: scale(1.05); }
+  .about-deco {
+    position: absolute; bottom: -24px; right: -24px;
+    width: 120px; height: 120px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 50%;
+    opacity: .25;
+  }
+  .about-corner {
+    position: absolute; top: -14px; left: -14px;
+    background: var(--green);
+    color: white; font-size: .75rem; font-weight: 700;
+    padding: 8px 18px; border-radius: 20px;
+    box-shadow: var(--shadow-sm);
+    letter-spacing: .08em;
+  }
+  .about-content h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 900; color: var(--brown);
+    line-height: 1.15; margin-bottom: 18px;
+  }
+  .about-content h2 em { font-style: italic; color: var(--green-mid); }
+  .about-content p { color: var(--grey); line-height: 1.8; margin-bottom: 18px; }
+  .mission-cards { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+  .mc {
+    display: flex; gap: 16px; align-items: flex-start;
+    background: var(--cream); border-radius: var(--radius-md);
+    padding: 18px 20px;
+    border-left: 4px solid var(--gold);
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+  .mc:hover { transform: translateX(6px); box-shadow: var(--shadow-sm); }
+  .mc-icon {
+    font-size: 1.6rem; min-width: 44px; height: 44px;
+    background: var(--gold-pale); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mc h4 { font-size: .9rem; font-weight: 700; color: var(--brown); margin-bottom: 4px; }
+  .mc p { font-size: .875rem; color: var(--grey); margin: 0; line-height: 1.55; }
+
+  /* =============================================
+     PRODUCTS
+  ============================================= */
+  #products { padding: 110px 0; background: var(--cream); }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .prod-card {
+    background: white; border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(200,144,10,.1);
+    transition: transform var(--transition), box-shadow var(--transition);
+    position: relative;
+  }
+  .prod-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+  }
+  .prod-card.featured {
+    border: 2px solid var(--gold);
+    grid-row: span 1;
+  }
+  .prod-ribbon {
+    position: absolute; top: 16px; right: 16px; z-index: 2;
+    background: var(--gold); color: var(--dark);
+    font-size: .7rem; font-weight: 800; padding: 4px 12px;
+    border-radius: 20px; letter-spacing: .08em; text-transform: uppercase;
+  }
+  .prod-img {
+    height: 190px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5.5rem;
+    position: relative; overflow: hidden;
+  }
+  .prod-img.vi { background: linear-gradient(135deg, #d6f0e2, #a8dbc0); }
+  .prod-img.ch { background: linear-gradient(135deg, #fff3cd, #ffe08a); }
+  .prod-img.lo { background: linear-gradient(135deg, #fde8d8, #f5c5a0); }
+  .prod-img.eg { background: linear-gradient(135deg, #fef9e7, #fde68a); }
+  .prod-img.cr { background: linear-gradient(135deg, #e8f4fd, #b3d9f0); }
+  .prod-img.de { background: linear-gradient(135deg, #f0e8ff, #d4b8f5); }
+  .prod-img::after {
+    content: '';
+    position: absolute; bottom: -30px; left: 50%;
+    transform: translateX(-50%);
+    width: 160%; height: 60px;
+    background: white; border-radius: 50%;
+  }
+  .prod-body { padding: 22px 22px 26px; }
+  .prod-body h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem; font-weight: 900;
+    color: var(--brown); margin-bottom: 8px;
+  }
+  .prod-body p { font-size: .875rem; color: var(--grey); line-height: 1.6; margin-bottom: 16px; }
+  .prod-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .prod-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .ptag {
+    font-size: .72rem; font-weight: 700; padding: 3px 9px;
+    border-radius: 20px;
+  }
+  .ptag.green { background: var(--green-light); color: var(--green); }
+  .ptag.gold { background: var(--gold-pale); color: var(--brown-mid); }
+  .prod-order {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: .8rem; font-weight: 700; color: var(--green);
+    padding: 6px 14px; border-radius: 20px;
+    border: 1.5px solid var(--green-mid);
+    transition: background var(--transition), color var(--transition);
+  }
+  .prod-order:hover { background: var(--green); color: white; }
+
+  /* =============================================
+     WHY US
+  ============================================= */
+  #why {
+    padding: 110px 0;
+    background: linear-gradient(160deg, var(--green) 0%, #1a5a32 100%);
+    position: relative; overflow: hidden;
+  }
+  #why::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M40 0L80 40L40 80L0 40z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  #why .section-head h2 { color: white; }
+  #why .section-head h2 em { color: var(--gold-light); }
+  #why .section-head p { color: rgba(255,255,255,.7); }
+  #why .tag { background: rgba(242,201,76,.15); border-color: rgba(242,201,76,.3); color: var(--gold-light); }
+  #why .rule { background: linear-gradient(90deg, var(--gold-light), transparent); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .why-card {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius-md); padding: 32px 26px;
+    text-align: center; color: white;
+    transition: background var(--transition), transform var(--transition);
+    position: relative; overflow: hidden;
+  }
+  .why-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform: scaleX(0);
+    transition: transform var(--transition);
+  }
+  .why-card:hover { background: rgba(255,255,255,.15); transform: translateY(-6px); }
+  .why-card:hover::before { transform: scaleX(1); }
+  .why-icon {
+    font-size: 2.2rem;
+    width: 64px; height: 64px; border-radius: 16px;
+    background: rgba(242,201,76,.18);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 18px;
+  }
+  .why-card h3 { font-size: 1rem; font-weight: 700; color: var(--gold-light); margin-bottom: 10px; }
+  .why-card p { font-size: .875rem; color: rgba(255,255,255,.75); line-height: 1.6; }
+
+  /* =============================================
+     ORDER FORM
+  ============================================= */
+  #order { padding: 110px 0; background: white; }
+  .order-layout {
+    display: grid; grid-template-columns: 1fr 1.6fr;
+    gap: 60px; align-items: start;
+  }
+  .order-info h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 900; color: var(--brown); margin-bottom: 16px; line-height: 1.2;
+  }
+  .order-info h2 em { font-style: italic; color: var(--green-mid); }
+  .order-info p { color: var(--grey); line-height: 1.75; margin-bottom: 28px; }
+  .order-features { display: flex; flex-direction: column; gap: 14px; }
+  .of-item {
+    display: flex; align-items: center; gap: 12px;
+    font-size: .9rem; font-weight: 600; color: var(--brown);
+  }
+  .of-check {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--green-light); color: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    font-size: .85rem; flex-shrink: 0;
+    font-weight: 900;
+  }
+  .form-box {
+    background: var(--cream);
+    border-radius: var(--radius-xl);
+    padding: 44px 40px;
+    border: 1.5px solid rgba(200,144,10,.18);
+    box-shadow: var(--shadow-md);
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .form-group { display: flex; flex-direction: column; gap: 7px; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label {
+    font-size: .82rem; font-weight: 700;
+    color: var(--brown); letter-spacing: .04em;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 12px 16px;
+    background: white; border: 1.5px solid #e0d5c5;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body); font-size: .95rem;
+    color: var(--dark); transition: border-color var(--transition);
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none; border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(200,144,10,.1);
+  }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-group select { cursor: pointer; }
+  .submit-btn {
+    width: 100%; margin-top: 10px;
+    padding: 16px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--green), #1a5a32);
+    color: white; font-size: 1rem; font-weight: 700;
+    border: none; letter-spacing: .04em;
+    box-shadow: 0 4px 22px rgba(30,107,60,.4);
+    transition: transform var(--transition), box-shadow var(--transition);
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(30,107,60,.5);
+  }
+  .submit-btn:active { transform: translateY(0); }
+  .form-note {
+    text-align: center; color: var(--grey);
+    font-size: .8rem; margin-top: 14px; line-height: 1.5;
+  }
+  .form-success {
+    display: none;
+    background: var(--green-light); border: 2px solid var(--green);
+    border-radius: var(--radius-md); padding: 22px;
+    text-align: center; margin-top: 20px;
+  }
+  .form-success p { color: var(--green); font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+  .form-success small { color: var(--grey); font-size: .85rem; }
+
+  /* =============================================
+     CONTACT
+  ============================================= */
+  #contact { padding: 110px 0; background: var(--sand); }
+  .contact-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+  .contact-card {
+    background: white; border-radius: var(--radius-md);
+    padding: 28px 24px;
+    display: flex; align-items: flex-start; gap: 18px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(200,144,10,.1);
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+  .contact-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .cc-icon {
+    font-size: 1.5rem; width: 52px; height: 52px;
+    background: var(--gold-pale); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .cc-icon.green { background: var(--green-light); }
+  .cc-body h4 { font-size: .85rem; font-weight: 700; color: var(--brown); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .08em; }
+  .cc-body a, .cc-body p { color: var(--dark); font-size: .95rem; font-weight: 600; line-height: 1.5; }
+  .cc-body a:hover { color: var(--green); }
+  .map-placeholder {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, var(--green-light), var(--gold-pale));
+    border-radius: var(--radius-lg); min-height: 220px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    border: 2px dashed rgba(200,144,10,.3);
+    gap: 10px; text-align: center; padding: 30px;
+  }
+  .map-placeholder .map-pin { font-size: 3rem; }
+  .map-placeholder h3 {
+    font-family: var(--font-display);
+    font-size: 1.4rem; color: var(--brown); font-weight: 900;
+  }
+  .map-placeholder p { color: var(--grey); font-size: .9rem; }
+
+  /* =============================================
+     FAQ
+  ============================================= */
+  #faq { padding: 110px 0; background: white; }
+  .faq-wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .faq-item {
+    border-radius: var(--radius-md); overflow: hidden;
+    border: 1.5px solid rgba(200,144,10,.15);
+    background: var(--cream);
+    transition: box-shadow var(--transition);
+  }
+  .faq-item.active { box-shadow: var(--shadow-sm); border-color: var(--gold); }
+  .faq-q {
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 24px; cursor: pointer;
+    background: none; border: none; text-align: left;
+    font-family: var(--font-body); font-size: .95rem; font-weight: 700;
+    color: var(--brown);
+    transition: background var(--transition);
+  }
+  .faq-q:hover { background: var(--gold-pale); }
+  .faq-chevron {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: var(--gold-pale); color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; font-weight: 900; flex-shrink: 0;
+    transition: transform var(--transition), background var(--transition);
+  }
+  .faq-item.active .faq-chevron { transform: rotate(45deg); background: var(--gold); color: white; }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height .4s ease, padding .3s;
+    padding: 0 24px; color: var(--grey); line-height: 1.75;
+    font-size: .9rem;
+  }
+  .faq-item.active .faq-a { max-height: 300px; padding: 0 24px 22px; }
+
+  /* =============================================
+     FOOTER
+  ============================================= */
+  footer {
+    background: var(--dark); color: rgba(255,255,255,.7);
+    padding: 64px 5% 32px;
+  }
+  .footer-inner {
+    max-width: 1160px; margin: 0 auto;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 50px; padding-bottom: 50px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    margin-bottom: 36px;
+  }
+  .footer-brand-logo {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+  }
+  .footer-brand-logo img {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 2px solid rgba(200,144,10,.4);
+    background: rgba(255,255,255,.05);
+    object-fit: contain;
+  }
+  .footer-brand-logo span {
+    font-family: var(--font-display);
+    font-size: 1.4rem; font-weight: 900; color: var(--gold-light);
+  }
+  .footer-brand p { font-size: .88rem; line-height: 1.7; max-width: 260px; }
+  .footer-col h4 {
+    font-size: .78rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .12em; color: var(--gold-light);
+    margin-bottom: 18px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a {
+    font-size: .88rem; transition: color var(--transition);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .footer-col ul li a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px; font-size: .82rem; color: rgba(255,255,255,.35);
+  }
+  .footer-bottom strong { color: var(--gold-light); }
+
+  /* =============================================
+     WHATSAPP FLOAT
+  ============================================= */
+  .wa-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    width: 62px; height: 62px; border-radius: 50%;
+    background: #25D366; color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.9rem; text-decoration: none;
+    box-shadow: 0 4px 22px rgba(37,211,102,.55);
+    transition: transform var(--transition), box-shadow var(--transition);
+    animation: waPulse 2.5s ease-in-out infinite;
+  }
+  .wa-float:hover {
+    transform: scale(1.12) rotate(-5deg);
+    animation: none;
+    box-shadow: 0 8px 32px rgba(37,211,102,.65);
+  }
+  .wa-label {
+    position: fixed; bottom: 38px; right: 102px; z-index: 998;
+    background: var(--dark); color: white;
+    padding: 8px 16px; border-radius: 10px;
+    font-size: .8rem; font-weight: 700; white-space: nowrap;
+    pointer-events: none; opacity: 0;
+    transition: opacity var(--transition);
+    box-shadow: var(--shadow-sm);
+  }
+  .wa-label::after {
+    content: ''; position: absolute; top: 50%; right: -6px;
+    transform: translateY(-50%);
+    border: 6px solid transparent;
+    border-left-color: var(--dark);
+  }
+  .wa-float:hover ~ .wa-label { opacity: 1; }
+  @keyframes waPulse {
+    0%,100% { box-shadow: 0 4px 22px rgba(37,211,102,.55); }
+    50% { box-shadow: 0 4px 36px rgba(37,211,102,.85); }
+  }
+
+  /* =============================================
+     RESPONSIVE
+  ============================================= */
+  @media (max-width: 1024px) {
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 820px) {
+    #hero { grid-template-columns: 1fr; text-align: center; padding: 100px 5% 50px; gap: 40px; }
+    .hero-desc { max-width: 100%; }
+    .hero-actions { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-visual { order: -1; }
+    .hero-logo-wrap { width: 280px; height: 280px; }
+    .hero-logo-main { width: 220px; height: 220px; }
+    .fb-1, .fb-2, .fb-3 { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .order-layout { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-links.open {
+      display: flex; flex-direction: column;
+      position: fixed; top: 72px; left: 0; right: 0;
+      background: rgba(255,251,243,.98);
+      backdrop-filter: blur(14px);
+      padding: 24px 5%;
+      border-bottom: 2px solid var(--gold-light);
+      gap: 6px; box-shadow: var(--shadow-md);
+    }
+    .nav-links.open li { width: 100%; }
+    .nav-links.open li a { display: block; padding: 12px 16px; border-radius: 10px; }
+    .form-box { padding: 28px 20px; }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .products-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; text-align: center; gap: 6px; }
+  }
+  </style>
+</head>
+<body>
+
+<!-- BG -->
+<div class="hero-bg"></div>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="images/logo.jpg" alt="ESCOFRAM logo" onerror="this.style.display='none'; this.nextSibling.style.display='flex'"/>
+      <span style="display:none; width:46px; height:46px; background:var(--gold); border-radius:50%; align-items:center; justify-content:center; font-size:1.4rem;">🐓</span>
+      ESCOFRAM
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#products">Produits</a></li>
+      <li><a href="#why">Pourquoi nous?</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li class="nav-order"><a href="#order">🛒 Commander</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section id="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">
+      <span></span> Abidjan · Côte d'Ivoire · Élevage contrôlé
+    </div>
+    <h1 class="hero-title">
+      La volaille<br/>
+      <em class="accent">fraîche &amp; saine</em>
+      <span class="gold">.</span>
+    </h1>
+    <p class="hero-desc">
+      ESCOFRAM vous propose des poulets frais et des œufs de qualité, issus d'un élevage contrôlé. Livraison rapide à Abidjan et environs.
+    </p>
+    <div class="hero-actions">
+      <a href="#order" class="btn btn-gold">🛒 Commander maintenant</a>
+      <a href="#products" class="btn btn-ghost">Voir nos produits →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">100<span>%</span></div>
+        <div class="stat-label">Produits bios</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3<span>+</span></div>
+        <div class="stat-label">Types de poulet</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">⚡</div>
+        <div class="stat-label">Livraison rapide</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-logo-wrap">
+      <img
+        src="images/logo.jpg"
+        alt="ESCOFRAM"
+        class="hero-logo-main"
+        onerror="this.outerHTML='<div style=\'font-size:9rem;position:relative;z-index:2;\'>🐓</div>'"
+      />
+    </div>
+    <div class="float-badge fb-1">
+      <span class="badge-icon">🐔</span>
+      <div><strong>Poulet frais</strong><small>Élevage contrôlé</small></div>
+    </div>
+    <div class="float-badge fb-2">
+      <span class="badge-icon">🥚</span>
+      <div><strong>Œufs frais</strong><small>Plateau de 30</small></div>
+    </div>
+    <div class="float-badge fb-3">
+      <span class="badge-icon">🚚</span>
+      <div><strong>Livraison</strong><small>Abidjan & environs</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ABOUT ==================== -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+          <img
+            class="about-logo-display"
+            onerror="this.outerHTML='<div style=\'font-size:7rem;\'>🐓</div>'"
+          />
+          <div class="about-deco"></div>
+        </div>
+      </div>
+      <div class="about-content reveal delay-2">
+        <h2 style="margin-top:14px;">Qui sommes-<em>nous</em> ?</h2>
+        <p>ESCOFRAM est une entreprise ivoirienne spécialisée dans la vente de volaille et d'œufs de qualité. Nous proposons des produits frais issus d'un élevage contrôlé, sélectionnés avec soin pour vous garantir fraîcheur et saveur.</p>
+        <p>Basés à Abidjan, nous servons particuliers, restaurants et revendeurs avec sérieux, rapidité et le sourire.</p>
+        <div class="mission-cards">
+          <div class="mc">
+            <div class="mc-icon">🎯</div>
+            <div>
+              <h4>Notre Mission</h4>
+              <p>Offrir aux populations une volaille saine et accessible, à un prix juste et avec un service fiable au quotidien.</p>
+            </div>
+          </div>
+          <div class="mc">
+            <div class="mc-icon">🌟</div>
+            <div>
+              <h4>Notre Vision</h4>
+              <p>Devenir la référence incontournable dans la distribution de volaille en Côte d'Ivoire.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PRODUCTS ==================== -->
+<section id="products">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Nos <em>Produits</em></h2>
+      <div class="rule"></div>
+      <p>Des produits frais, disponibles rapidement avec des prix compétitifs pour tous les besoins.</p>
+    </div>
+    <div class="products-grid">
+
+      <div class="prod-card featured reveal delay-1">
+        <div class="prod-img ch">🍗</div>
+        <div class="prod-body">
+          <h3>Poulet de Chair Congelé</h3>
+          <p>Tendre et savoureux, idéal pour les grillades, ragoûts et plats ivoiriens.</p>
+          <div class="prod-footer">
+            <div class="prod-tags">
+              <span class="ptag gold">1,5 – 2 kg</span>
+              <span class="ptag green">Disponible</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card reveal delay-2">
+        <div class="prod-img vi">🐔</div>
+        <div class="prod-body">
+          <h3>Poulet Vivant</h3>
+          <p>Élevé sainement, livré vivant selon votre préférence.</p>
+          <div class="prod-footer">
+            <div class="prod-tags">
+              <span class="ptag gold">1.5 – 2.5 kg</span>
+              <span class="ptag green">Disponible</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card reveal delay-3">
+        <div class="prod-img lo">🐓</div>
+        <div class="prod-body">
+          <h3>Poulet Local(africain)</h3>
+          <p>Le vrai goût traditionnel. Élevé naturellement, très prisé pour les plats locaux authentiques.</p>
+          <div class="prod-footer">
+            <div class="prod-tags">
+              <span class="ptag gold">1 – 2 kg</span>
+              <span class="ptag green">Disponible</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card reveal delay-1">
+        <div class="prod-img eg">🥚</div>
+        <div class="prod-body">
+          <h3>Plateau de 30 Œufs</h3>
+          <p>Œufs frais de qualité supérieure. Parfaits pour la cuisine quotidienne ou la revente.</p>
+          <div class="prod-footer">
+            <div class="prod-tags">
+              <span class="ptag gold">30 unités</span>
+              <span class="ptag green">En stock</span>
+            </div>
+            <a href="#order" class="prod-order">Commander →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== WHY ==================== -->
+<section id="why">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Pourquoi choisir <em>ESCOFRAM</em> ?</h2>
+      <div class="rule"></div>
+      <p>Nous mettons tout en œuvre pour que vous soyez pleinement satisfait à chaque commande.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal delay-1">
+        <div class="why-icon">🐔</div>
+        <h3>Volaille saine</h3>
+        <p>Nos animaux sont élevés dans des conditions optimales, loin des intrants nocifs pour votre santé.</p>
+      </div>
+      <div class="why-card reveal delay-2">
+        <div class="why-icon">✨</div>
+        <h3>Produits frais</h3>
+        <p>Toujours frais, jamais congelé. Vous recevez la qualité du jour, à chaque livraison.</p>
+      </div>
+      <div class="why-card reveal delay-3">
+        <div class="why-icon">💰</div>
+        <h3>Bon prix</h3>
+        <p>Des tarifs compétitifs et transparents, accessibles pour tous les budgets, sans compromis.</p>
+      </div>
+      <div class="why-card reveal delay-1">
+        <div class="why-icon">⚡</div>
+        <h3>Service rapide</h3>
+        <p>Commandez aujourd'hui, recevez rapidement. Nous respectons les délais annoncés.</p>
+      </div>
+      <div class="why-card reveal delay-2">
+        <div class="why-icon">📱</div>
+        <h3>Commande facile</h3>
+        <p>Par formulaire, par WhatsApp ou par téléphone. Choisissez votre méthode préférée.</p>
+      </div>
+      <div class="why-card reveal delay-3">
+        <div class="why-icon">🤝</div>
+        <h3>Confiance</h3>
+        <p>Une entreprise ivoirienne sérieuse, recommandée par nos nombreux clients satisfaits.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ORDER ==================== -->
+<section id="order">
+  <div class="container">
+    <div class="order-layout">
+      <div class="order-info reveal">
+        <h2 style="margin-top:16px;">Commandez en <em>quelques clics</em></h2>
+        <p>Remplissez le formulaire ci-contre et nous vous contacterons rapidement pour confirmer votre commande et arranger la livraison.</p>
+        <div class="order-features">
+          <div class="of-item"><div class="of-check">✓</div> Réponse en moins de 24h</div>
+          <div class="of-item"><div class="of-check">✓</div> Paiement Mobile Money ou espèces</div>
+          <div class="of-item"><div class="of-check">✓</div> Livraison à domicile possible</div>
+          <div class="of-item"><div class="of-check">✓</div> Commandes en gros acceptées</div>
+        </div>
+        <div style="margin-top:32px; padding:20px; background:var(--green-light); border-radius:var(--radius-md); border-left:4px solid var(--green);">
+          <p style="margin:0; font-size:.9rem; color:var(--green); font-weight:600;">
+            💬 Vous pouvez aussi commander directement via WhatsApp en cliquant sur le bouton vert en bas à droite.
+          </p>
+        </div>
+      </div>
+
+      <div class="form-box reveal delay-2">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>👤 Nom complet *</label>
+            <input type="text" id="f-nom" placeholder="Ex : Kouamé Jean" autocomplete="name"/>
+          </div>
+          <div class="form-group">
+            <label>📞 Téléphone *</label>
+            <input type="tel" id="f-tel" placeholder="+225 XX XX XX XX XX" autocomplete="tel"/>
+          </div>
+          <div class="form-group full">
+            <label>📍 Ville / Quartier *</label>
+            <input type="text" id="f-ville" placeholder="Ex : Cocody, Yopougon, Koumassi…"/>
+          </div>
+          <div class="form-group">
+            <label>🛒 Produit souhaité *</label>
+            <select id="f-produit">
+              <option value="">— Choisir —</option>
+              <option>Poulet vivant</option>
+              <option>Poulet de chair</option>
+              <option>Poulet local</option>
+              <option>Œufs uniquement</option>
+              <option>Poulet + Œufs</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>🔢 Quantité *</label>
+            <input type="number" id="f-qte" placeholder="Ex : 5" min="1"/>
+          </div>
+          <div class="form-group full">
+            <label>💬 Message optionnel</label>
+            <textarea id="f-msg" placeholder="Précisez vos besoins : poids souhaité, heure de livraison, occasion particulière…"></textarea>
+          </div>
+        </div>
+        <button class="submit-btn" onclick="sendOrder()">
+          ✅ Envoyer ma demande
+        </button>
+        <p class="form-note">🔒 Vos informations sont confidentielles. Nous vous rappelons pour confirmer.</p>
+        <div class="form-success" id="formSuccess">
+          <p>🎉 Merci pour votre commande !</p>
+          <small>Nous vous contacterons très bientôt pour confirmer et organiser la livraison.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Nos <em>coordonnées</em></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal delay-1">
+        <div class="cc-icon">📞</div>
+        <div class="cc-body">
+          <h4>Téléphone</h4>
+          <a href="tel:+2250778844473">+225 07 78 84 44 73</a>
+        </div>
+      </div>
+      <div class="contact-card reveal delay-2">
+        <div class="cc-icon green">💬</div>
+        <div class="cc-body">
+          <h4>WhatsApp</h4>
+          <a href="https://wa.me/212724644466" target="_blank">+225 XX XX XX XX XX</a>
+        </div>
+      </div>
+      <div class="contact-card reveal delay-3">
+        <div class="cc-icon">📧</div>
+        <div class="cc-body">
+          <h4>Email</h4>
+          <a href="mailto:contact@escofram.com">contact@escofram.com</a>
+        </div>
+      </div>
+      <div class="contact-card reveal delay-4">
+        <div class="cc-icon">📍</div>
+        <div class="cc-body">
+          <h4>Adresse</h4>
+          <p>Abidjan – Côte d'Ivoire</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Foire Aux <em>Questions</em></h2>
+      <div class="rule"></div>
+      <p>Tout ce que vous devez savoir avant de passer votre commande.</p>
+    </div>
+    <div class="faq-wrap reveal">
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          🚚 Livrez-vous à domicile à Abidjan ?
+          <span class="faq-chevron">+</span>
+        </button>
+        <div class="faq-a">Oui, nous livrons dans plusieurs zones d'Abidjan. La disponibilité dépend de votre quartier. Précisez votre adresse lors de votre commande et nous confirmerons la livraison dans les plus brefs délais.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          💰 Comment connaître les prix des poulets ?
+          <span class="faq-chevron">+</span>
+        </button>
+        <div class="faq-a">Les prix dépendent du type de poulet (local, de chair, vivant) et du poids. Contactez-nous directement pour avoir les tarifs du jour, ou passez votre commande via le formulaire et nous vous communiquerons le devis.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          💳 Quels modes de paiement acceptez-vous ?
+          <span class="faq-chevron">+</span>
+        </button>
+        <div class="faq-a">Nous acceptons le paiement par Mobile Money (Orange Money, Wave, MTN MoMo) ainsi qu'en espèces à la livraison. Choisissez le mode qui vous convient le mieux.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          🕐 Quel est le délai de livraison ?
+          <span class="faq-chevron">+</span>
+        </button>
+        <div class="faq-a">En général, nous traitons les commandes dans la journée. Pour les grosses commandes ou zones éloignées, un délai de 24h peut être nécessaire. Nous vous informons dès la confirmation.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          📦 Puis-je commander en grandes quantités ?
+          <span class="faq-chevron">+</span>
+        </button>
+        <div class="faq-a">Absolument ! Nous proposons des tarifs spéciaux pour les restaurateurs et revendeurs. Contactez-nous directement pour discuter de vos besoins en gros volume et obtenir une offre personnalisée.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          🐔 Les poulets sont-ils préparés (abattus/plumés) ?
+          <span class="faq-chevron">+</span>
+        </button>
+        <div class="faq-a">Oui, sur demande nous pouvons préparer les poulets abattus et plumés. Précisez simplement vos préférences dans le champ message lors de votre commande et nous en tiendrons compte.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-brand-logo">
+          <img
+            src="images/logo.jpg"
+            alt="ESCOFRAM"
+            onerror="this.style.display='none'"
+          />
+          <span>ESCOFRAM</span>
+        </div>
+        <p>Votre partenaire de confiance pour la volaille et les œufs frais en Côte d'Ivoire. Qualité, fraîcheur et service rapide, chaque jour.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#">🏠 Accueil</a></li>
+          <li><a href="#about">ℹ️ À propos</a></li>
+          <li><a href="#products">🐔 Produits</a></li>
+          <li><a href="#order">🛒 Commander</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+2250778844473">📞 +225 07 78 84 44 73</a></li>
+          <li><a href="https://wa.me/212724644466">💬 WhatsApp</a></li>
+          <li><a href="mailto:contact@escofram.com">📧 Email</a></li>
+          <li><a href="#contact">📍 Abidjan, CI</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 <strong>ESCOFRAM</strong>. Tous droits réservés.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp -->
+<a href="https://wa.me/212724644466" class="wa-float" target="_blank" rel="noopener" aria-label="Commander sur WhatsApp">💬</a>
+<div class="wa-label">Commander sur WhatsApp</div>
+
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+/* ---- Navbar scroll ---- */
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+/* ---- Hamburger ---- */
+const hamburger = document.getElementById('hamburger');
+const navLinks  = document.getElementById('navLinks');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  navLinks.classList.toggle('open');
+});
+navLinks.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    navLinks.classList.remove('open');
+  });
+});
+
+/* ---- Scroll reveal ---- */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ---- FAQ accordion ---- */
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('active');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+  if (!isOpen) item.classList.add('active');
+}
+
+/* ---- Active nav link ---- */
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    const href = a.getAttribute('href');
+    a.style.color = href === '#' + current ? 'var(--green)' : '';
+    a.style.background = href === '#' + current ? 'var(--green-light)' : '';
+  });
+}, { passive: true });
+
+/* ---- Order form ---- */
+function sendOrder() {
+  const nom     = document.getElementById('f-nom').value.trim();
+  const tel     = document.getElementById('f-tel').value.trim();
+  const ville   = document.getElementById('f-ville').value.trim();
+  const produit = document.getElementById('f-produit').value;
+  const qte     = document.getElementById('f-qte').value.trim();
+  const msg     = document.getElementById('f-msg').value.trim();
+
+  if (!nom || !tel || !ville || !produit || !qte) {
+    // Shake empty fields
+    ['f-nom','f-tel','f-ville','f-produit','f-qte'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el.value.trim()) {
+        el.style.borderColor = '#e74c3c';
+        el.style.boxShadow = '0 0 0 3px rgba(231,76,60,.15)';
+        setTimeout(() => {
+          el.style.borderColor = '';
+          el.style.boxShadow = '';
+        }, 2500);
+      }
+    });
+    return;
+  }
+
+  const waText = encodeURIComponent(
+    `🛒 *Nouvelle commande ESCOFRAM*\n\n` +
+    `👤 Nom : ${nom}\n` +
+    `📞 Téléphone : ${tel}\n` +
+    `📍 Ville : ${ville}\n` +
+    `🐔 Produit : ${produit}\n` +
+    `🔢 Quantité : ${qte}` +
+    (msg ? `\n💬 Message : ${msg}` : '')
+  );
+
+  // Show success message
+  const successEl = document.getElementById('formSuccess');
+  successEl.style.display = 'block';
+  successEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+  // Open WhatsApp after short delay
+  setTimeout(() => {
+    window.open(`https://wa.me/22500000000?text=${waText}`, '_blank');
+  }, 700);
+
+  // Reset form
+  ['f-nom','f-tel','f-ville','f-produit','f-qte','f-msg'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+}
+
+/* ---- Smooth anchor offset (for fixed nav) ---- */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      window.scrollTo({ top: target.offsetTop - 78, behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
